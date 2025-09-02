@@ -59,7 +59,7 @@ ln -sf "$INSTALL_DIR/waterfox" "$SYMLINK_PATH"
 
 # 5. Crear el archivo .desktop para el menú de aplicaciones
 echo "Creando la entrada de escritorio en $DESKTOP_FILE_PATH..."
-# Usamos un "here document" (<<EOF) para escribir el contenido del archivo.
+# Usamos una ruta absoluta para el ejecutable para evitar fallos.
 cat <<EOF > "$DESKTOP_FILE_PATH"
 [Desktop Entry]
 Version=1.0
@@ -67,7 +67,7 @@ Name=Waterfox
 Comment=Navegador web de código abierto basado en Firefox
 GenericName=Web Browser
 Keywords=Internet;Browser;Web;
-Exec=waterfox %u
+Exec=$INSTALL_DIR/waterfox %u
 Terminal=false
 Type=Application
 Icon=$INSTALL_DIR/browser/chrome/icons/default/default128.png
